@@ -51,7 +51,7 @@ footer { font:32px Lobster,cursive; padding:24px 20px 64px; }
 // ========== МЕНЯЙ ТОЛЬКО ЗДЕСЬ ==========
 
 // Дата начала отношений: "ГГГГ-ММ-ДД"
-const START = "2025-01-01";
+const START = "2025-07-09";
 
 // Подписи (по желанию): "имя файла": "подпись".
 // Фото, которых тут нет, появятся без подписи.
@@ -99,13 +99,15 @@ async function loadPhotos() {
     const name = repo && !repo.endsWith(".html") ? repo : location.hostname;
     const res = await fetch(`https://api.github.com/repos/${user}/${name}/contents/photos`);
     if (!res.ok) throw new Error(res.status);
+    
     const files = (await res.json())
       .map(f => f.name)
       .filter(f => /\.(jpe?g|png|gif|webp)$/i.test(f))
       .sort((a, b) => a.localeCompare(b, "ru", { numeric: true }));
     files.forEach(addPhoto);
     if (!files.length) status.textContent = "Добавь фото в папку photos";
-  } catch (e) {
+  } catch (e) 
+  {
     status.textContent = "Фото пока не загрузились. Они видны только на сайте GitHub Pages, когда в репозитории есть папка photos.";
   }
 }
@@ -119,5 +121,7 @@ for (let i = 0; i < 35; i++) {
   document.body.append(s);
 }
 </script>
+
+  
 </body>
 </html>

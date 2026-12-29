@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>С Новым годом, любимый</title>
+<title>Happy new year, darling!</title>
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root { --pink:#f8dbe3; --navy:#17224d; }
@@ -37,14 +37,14 @@ footer { font:32px Lobster,cursive; padding:24px 20px 64px; }
 <div class="stripes"></div>
 <header>Мы вместе уже <span id="days"></span> <span id="word"></span></header>
 
-<h1>С Новым годом, любимый!</h1>
+<h1>Happy new year, darling!</h1>
 <!-- ТВОЙ ТЕКСТ ПОЗДРАВЛЕНИЯ -->
 <p class="text">Спасибо тебе за этот год. За все наши разговоры, прогулки, смех и объятия. Хочу встретить с тобой ещё много новых годов.</p>
 
 <main id="gallery"></main>
 <p id="status"></p>
 
-<footer>Люблю тебя ♥</footer>
+<footer>I love u ♥</footer>
 <dialog><img alt=""></dialog>
 
 <script>
@@ -56,8 +56,9 @@ const START = "2025-07-09";
 // Подписи (по желанию): "имя файла": "подпись".
 // Фото, которых тут нет, появятся без подписи.
 const CAPTIONS = {
-  "1.jpg": "Тот самый день",
-  "3.jpg": "Мой любимый кадр с тобой",
+  "2.jpg": "Тот самый день",
+  "16.jpg": "Мой любимый кадр с тобой",
+  "17.jpg": "Ты тут очень милый",
 };
 
 // ========== ДАЛЬШЕ МОЖНО НЕ ТРОГАТЬ ==========
@@ -78,7 +79,7 @@ function addPhoto(name) {
   const img = document.createElement("img");
   img.loading = "lazy";
   img.src = "photos/" + encodeURIComponent(name);
-  img.alt = CAPTIONS[name] || "Наше фото";
+  img.alt = CAPTIONS[name] || "That's we^^";
   // по нажатию фото открывается целиком, без обрезки
   fig.onclick = () => { dialog.querySelector("img").src = img.src; dialog.showModal(); };
   fig.append(img);
